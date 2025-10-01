@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>☀️Happy Dussehra☀️</title>
+  <style>
+    :root{--bg1:#0f172a;--bg2:#6ee7b7;--card:#0b1020;--accent:#ffb86b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(135deg,var(--bg1),#1f2937);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:880px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{font-size:44px}
+    h1{margin:0;font-size:28px;letter-spacing:0.4px}
+    p.lead{margin:8px 0 20px;color:#d1d5db}
+    .message{background:linear-gradient(90deg,#11182711,#ffffff08);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);display:flex;gap:18px;align-items:center}
+    .emoji{font-size:48px}
+    .text{flex:1}
+    .text h2{margin:0 0 6px;font-size:20px}
+    .text p{margin:0;color:#cbd5e1}
+    .controls{display:flex;gap:10px;margin-top:18px}
+    button{background:linear-gradient(90deg,var(--accent),#ffd28a);border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;color:#1b232f;box-shadow:0 6px 18px rgba(255,184,107,0.14)}
+    button.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.06);box-shadow:none}
+    .signature{margin-top:20px;color:#9ca3af;font-size:14px}
+    canvas#confetti{position:absolute;inset:0;pointer-events:none}
+    /* small responsive */
+    @media (max-width:560px){.logo{font-size:36px}.emoji{font-size:42px}h1{font-size:22px}}
+    /* sparkle */
+    .sparkle{position:absolute;right:-40px;top:-40px;width:220px;height:220px;filter:blur(24px);opacity:0.55;background:radial-gradient(circle at 30% 20%, rgba(255,200,120,0.35), transparent 15%), radial-gradient(circle at 70% 60%, rgba(110,231,183,0.25), transparent 20%)}
+  </style>
+</head>
+
+<body style="
+    background-image: url('group.jpeg'), url('group.jpeg');
+    background-size: 200px auto, 200px auto;   /* size of each image */
+    background-repeat: no-repeat, no-repeat;  /* no repeating */
+    background-position: left center, right center; /* left image left side, right image right side */
+    background-color: #3eb489;                    /* background color for rest */
+">
+
+  <div class="card" role="main">
+    <canvas id="confetti"></canvas>
+    <div class="sparkle" aria-hidden="true"></div>
+
+    <header>
+      <div class="logo">🎉</div>
+      <div>
+        <h1 style="color: red;">☀️Happy Dussehra☀️!</h1>
+        <div>
+          <h1 style="color: #1E90FF;">@✨Jhangiram High School Gaudaput✨!!!!</h1>
+          <h1 style="color: rgb(34,139,34);">####🎓 2010–2011 Pass-out Batch 🎓####</h1>
+        </div>
+
+
+        <p style="color: #FFD700; class="lead">Wishing you victory of good over evil, joy, and new beginnings.</p>
+      </div>
+    </header>
+
+    <section class="message" aria-live="polite">
+      <div class="emoji">🪔</div>
+      <div class="text">
+        <h2>May this Dussehra bring...</h2>
+        <p style="color: #FFD700;">Peace in your heart, success in your work, and brightness to your home. Have a wonderful festival with family and friends.</p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="startBtn">Celebrate — Show Confetti</button>
+      <button id="toggleBtn" class="secondary">Toggle Greeting Language</button>
+    </div>
+
+    <p style="color: #1e3a8a;" class="signature"><strong>Created By</strong> Padmalochan</p>
+  </div>
+
+  <script>
+    // Simple confetti using canvas
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize(){ W = canvas.width = canvas.clientWidth; H = canvas.height = canvas.clientHeight }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function rand(min, max){ return Math.random() * (max - min) + min }
+
+    function makeParticle(){
+      return {
+        x: rand(0, W),
+        y: -10,
+        r: Math.floor(rand(6, 12)),
+        d: rand(1, 3),
+        tilt: rand(-15, 15),
+        color: `hsl(${Math.floor(rand(0,360))}, 90%, 60%)`,
+        rot: rand(0, Math.PI*2),
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(let p of particles){
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r/2, -p.r/2, p.r*1.6, p.r); // little confetti rectangle
+        ctx.restore();
+      }
+    }
+
+    function update(){
+      for(let i = particles.length -1; i >=0; i--){
+        const p = particles[i];
+        p.y += Math.cos(p.d) + 2 + p.r/8;
+        p.x += Math.sin(p.d);
+        p.rot += 0.07;
+        if(p.y > H + 30) particles.splice(i,1);
+      }
+    }
+
+    let anim;
+    function loop(){ draw(); update(); anim = requestAnimationFrame(loop); }
+
+    function burst(count=120){
+      for(let i=0;i<count;i++) particles.push(makeParticle());
+      if(!anim) loop();
+      // stop when no particles
+      setTimeout(()=>{
+        if(particles.length===0){ cancelAnimationFrame(anim); anim = null }
+      }, 2500);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', ()=>{
+      burst(140);
+      // little sound using WebAudio (no external file)
+      try{
+        const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctxAudio.createOscillator();
+        const g = ctxAudio.createGain();
+        o.type = 'sine'; o.frequency.value = 440; g.gain.value = 0.02;
+        o.connect(g); g.connect(ctxAudio.destination);
+        o.start(); o.frequency.setValueAtTime(880, ctxAudio.currentTime + 0.06);
+        o.stop(ctxAudio.currentTime + 0.18);
+      }catch(e){/* ignore audio errors (autoplay policies) */}
+    });
+
+    // Toggle greeting language
+    const toggleBtn = document.getElementById('toggleBtn');
+    const heading = document.querySelector('.card h1');
+    const lead = document.querySelector('.lead');
+    let inHindi = false;
+    toggleBtn.addEventListener('click', ()=>{
+      inHindi = !inHindi;
+      if(inHindi){
+        heading.textContent = 'शुभ दशहरा!';
+        lead.textContent = 'अच्छाई की विजय और खुशियाँ आपके साथ हों।';
+        document.querySelector('.text h2').textContent = 'इस दशहरे पर हम कामना करते हैं...';
+        document.querySelector('.text p').textContent = 'आपके घर में शांति, आपके कार्य में सफलता और आपके जीवन में उजाला रहे।';
+      }else{
+        heading.textContent = 'Happy Dussehra!';
+        lead.textContent = 'Wishing you victory of good over evil, joy, and new beginnings.';
+        document.querySelector('.text h2').textContent = 'May this Dussehra bring...';
+        document.querySelector('.text p').textContent = 'Peace in your heart, success in your work, and brightness to your home. Have a wonderful festival with family and friends.';
+      }
+    });
+
+    // small polite accessibility: announce when confetti starts
+    const startBtn = document.getElementById('startBtn');
+    startBtn.addEventListener('click', ()=>{
+      const live = document.createElement('div');
+      live.setAttribute('aria-live','polite');
+      live.style.position='absolute'; live.style.left='-9999px';
+      live.textContent = 'Celebration started';
+      document.body.appendChild(live);
+      setTimeout(()=>document.body.removeChild(live),1200);
+    });
+
+    // keep canvas size in sync with container
+    const card = document.querySelector('.card');
+    function fitCanvas(){ canvas.width = card.clientWidth; canvas.height = card.clientHeight; W = canvas.width; H = canvas.height; }
+    new ResizeObserver(fitCanvas).observe(card);
+    fitCanvas();
+  </script>
+</body>
+</html>
